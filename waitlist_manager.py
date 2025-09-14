@@ -6,7 +6,9 @@ class Node:
         name (str): The name of the customer.
         next (Node): A reference to the next node in the list.
     '''
-    
+    def __init__(self, name):
+        self.name = name
+        self.next = None
     
 
 
@@ -23,12 +25,52 @@ class LinkedList:
         remove(name): Removes a customer from the waitlist by name.
         print_list(): Prints the current waitlist.
     '''
-    
+    def __init__(self):
+        self.head = None
+
+    def add_front(self, name):
+        new_node = Node(name)
+        new_node.next = self.head
+        self.head = new_node
+
+    def add_end(self, name):
+        new_node = Node(name)
+        if not self.head:
+            self.head = new_node
+            return
+        current = self.head
+        while current.next:
+            current = current.next
+        current.next = new_node
+
+    def remove(self, name):
+        current = self.head
+        prev = None
+        while current:
+            if current.name == name:
+                if prev:
+                    prev.next = current.next
+                else:
+                    self.head = current.next
+                print(f"Removed {name} from the waitlist.")
+                return
+            prev = current
+            current = current.next
+        print(f"{name} not found in the waitlist.")
+
+    def print_list(self):
+        if not self.head:
+            print("Waitlist is empty.")
+            return
+        current = self.head
+        while current:
+            print(current.name)
+            current = current.next 
 
 
 def waitlist_generator():
     # Create a new linked list instance
-    
+    waitlist = LinkedList()
     
     while True:
         print("\n--- Waitlist Manager ---")
@@ -43,21 +85,25 @@ def waitlist_generator():
         if choice == "1":
             name = input("Enter customer name to add to front: ")
             # Call the add_front method
+            waitlist.add_front(name)
             
 
         elif choice == "2":
             name = input("Enter customer name to add to end: ")
             # Call the add_end method
+            waitlist.add_end(name)
             
 
         elif choice == "3":
             name = input("Enter customer name to remove: ")
             # Call the remove method
+            waitlist.remove(name)
             
             
         elif choice == "4":
             print("Current waitlist:")
             # Print out the entire linked list using the print_list method.
+            waitlist.print_list()
             
             
             
@@ -69,6 +115,7 @@ def waitlist_generator():
             print("Invalid option. Please choose 1–5.")
 
 # Call the waitlist_generator function to start the program
+waitlist_generator()
 
 
 '''
@@ -77,3 +124,14 @@ Design Memo: Write Your Design Memo Include a 200–300 word response in your co
 - What role does the head play?
 - When might a real engineer need a custom list like this?
 '''
+#The waitlist program works by using a linked list where each customer is stored in a node.  
+#Each node holds the customer’s name and a link to the next person in line. The list is controlled  
+#by the head, which points to the first person in the waitlist. The head is important because it’s  
+#how we keep track of and access the entire list.  
+#When someone is added to the front, the new node becomes the new head. If they’re added to the end,  
+#the program moves through the list until it finds the last customer and attaches the new one there.  
+#To remove a person, the program looks for their name and reconnects the list so there aren’t gaps.  
+#Engineers might use a custom list like this when built-in options don’t fit what’s needed. Linked lists  
+#are useful when there are a lot of changes, like adding and removing items often, since they don’t need  
+#to shift memory like arrays do. They’re common in things like waitlists, operating system task managers,  
+#or other systems that are constantly updating in real time.
